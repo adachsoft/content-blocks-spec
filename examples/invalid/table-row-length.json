@@ -1,0 +1,35 @@
+{
+  "spec": "content-blocks/1.0",
+  "blocks": [
+    {
+      "id": "t",
+      "type": "table",
+      "data": {
+        "rows": [
+          [
+            [
+              {
+                "type": "text",
+                "text": "a"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "b"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "type": "text",
+                "text": "c"
+              }
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

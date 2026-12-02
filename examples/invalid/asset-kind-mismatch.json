@@ -1,0 +1,20 @@
+{
+  "spec": "content-blocks/1.0",
+  "blocks": [
+    {
+      "id": "m",
+      "type": "model_3d",
+      "data": {
+        "asset": "a"
+      }
+    }
+  ],
+  "assets": {
+    "a": {
+      "kind": "image",
+      "url": "/media/a.png",
+      "mime_type": "image/png",
+      "alt": "x"
+    }
+  }
+}

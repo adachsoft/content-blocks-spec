@@ -1,0 +1,23 @@
+{
+  "spec": "content-blocks/1.0",
+  "blocks": [
+    {
+      "id": "p",
+      "type": "paragraph",
+      "data": {
+        "text": [
+          {
+            "type": "link",
+            "href": "javascript:alert(1)",
+            "children": [
+              {
+                "type": "text",
+                "text": "x"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

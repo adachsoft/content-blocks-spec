@@ -1,0 +1,18 @@
+{
+  "spec": "content-blocks/1.0",
+  "blocks": [
+    {
+      "id": "h",
+      "type": "heading",
+      "data": {
+        "level": 3,
+        "text": [
+          {
+            "type": "text",
+            "text": "x"
+          }
+        ]
+      }
+    }
+  ]
+}

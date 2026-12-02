@@ -1,0 +1,19 @@
+{
+  "spec": "content-blocks/1.0",
+  "blocks": [
+    {
+      "id": "i",
+      "type": "image",
+      "data": {
+        "asset": "a"
+      }
+    }
+  ],
+  "assets": {
+    "a": {
+      "kind": "image",
+      "url": "/media/a.png",
+      "mime_type": "image/png"
+    }
+  }
+}

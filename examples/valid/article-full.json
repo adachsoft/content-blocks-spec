@@ -1,0 +1,56 @@
+{
+  "spec": "content-blocks/1.0",
+  "blocks": [
+    { "id": "kp", "type": "key_points", "data": { "title": "In short", "items": [
+      [ { "type": "text", "text": "T. rex was about 12 m long and weighed around 8 tonnes." } ],
+      [ { "type": "text", "text": "Its bite was among the strongest of any land animal." } ]
+    ] } },
+    { "id": "p1", "type": "paragraph", "data": { "text": [
+      { "type": "entity", "entity": { "type": "dinosaur", "id": "tyrannosaurus" }, "children": [ { "type": "text", "text": "Tyrannosaurus rex", "marks": ["em"] } ] },
+      { "type": "text", "text": " lived at the very end of the Cretaceous, 68 to 66 million years ago." },
+      { "type": "cite", "source": "src-brusatte-2010", "locator": "p. 1481" }
+    ] } },
+    { "id": "img1", "type": "image", "layout": "wide", "data": { "asset": "skull", "caption": [ { "type": "text", "text": "The skull of specimen FMNH PR 2081 (\"Sue\")." } ] } },
+    { "id": "h1", "type": "heading", "anchor": "size", "data": { "level": 2, "text": [ { "type": "text", "text": "How big was it?" } ] } },
+    { "id": "p2", "type": "paragraph", "data": { "text": [
+      { "type": "text", "text": "Large theropods were similar in length, but T. rex was the most massive. See the " },
+      { "type": "link", "href": "#size", "children": [ { "type": "text", "text": "chart below" } ] },
+      { "type": "text", "text": "." }
+    ] } },
+    { "id": "img2", "type": "image", "layout": "float-end", "data": { "asset": "silhouette", "alt": "Silhouette of T. rex next to a human" } },
+    { "id": "ch1", "type": "chart", "data": {
+      "chart_type": "bar", "title": "Body length of large theropods", "description": "Spinosaurus was the longest; T. rex was shorter but heavier.",
+      "x": { "label": "Species", "type": "category" }, "y": { "label": "Length", "unit": "m", "type": "linear" },
+      "series": [ { "name": "Length", "points": [ ["Tyrannosaurus", 12.3], ["Giganotosaurus", 12.5], ["Spinosaurus", 14] ] } ],
+      "source": "src-paul-2016" } },
+    { "id": "gal", "type": "gallery", "data": { "display": "carousel", "items": [ { "asset": "skull" }, { "asset": "silhouette", "alt": "Silhouette of T. rex next to a human" } ] } },
+    { "id": "m3d", "type": "model_3d", "data": { "asset": "trex-glb", "poster": "trex-poster", "caption": [ { "type": "text", "text": "Rotate the model to see the body from every side." } ], "scale_reference_meters": 12.3 } },
+    { "id": "vid", "type": "video", "data": { "provider": "youtube", "video_id": "dQw4w9WgXcQ", "caption": [ { "type": "text", "text": "How palaeontologists estimate body mass." } ] } },
+    { "id": "co1", "type": "callout", "data": { "tone": "fact", "title": "Did you know?", "text": [ [ { "type": "text", "text": "T. rex's arms were short but strong." } ] ] } },
+    { "id": "tb1", "type": "table", "data": { "header_rows": 1, "rows": [
+      [ [ { "type": "text", "text": "Measure" } ], [ { "type": "text", "text": "Value" } ] ],
+      [ [ { "type": "text", "text": "Length" } ], [ { "type": "text", "text": "12.3 m" } ] ],
+      [ [ { "type": "text", "text": "Mass" } ], [ { "type": "text", "text": "about 8 t" } ] ]
+    ], "source": "src-paul-2016" } },
+    { "id": "ext1", "type": "saurix:size_comparison", "version": 1, "data": { "entities": ["tyrannosaurus", "human", "bus"] },
+      "fallback": { "asset": "silhouette", "text": [ { "type": "text", "text": "T. rex was about as long as a city bus." } ] } },
+    { "id": "pr1", "type": "product", "data": { "title": "Tyrannosaurus rex museum replica", "url": "https://example.com/product/123", "relationship": "affiliate", "price": { "amount": "29.99", "currency": "USD" }, "merchant": "Example Store" } },
+    { "id": "faq", "type": "faq", "data": { "items": [
+      { "question": "How fast could T. rex run?", "answer": [ { "type": "text", "text": "Estimates range from about 15 to 30 km/h." }, { "type": "cite", "source": "src-paul-2016" } ] }
+    ] } },
+    { "id": "div", "type": "divider", "data": {} },
+    { "id": "refs", "type": "citation_list", "data": { "title": "Sources" } }
+  ],
+  "assets": {
+    "skull": { "kind": "image", "url": "https://example.com/media/skull.webp", "mime_type": "image/webp", "width": 1600, "height": 1067,
+      "alt": "Fossil skull of Tyrannosaurus rex in side view",
+      "credit": { "author": "Example Author", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source_url": "https://commons.wikimedia.org/" } },
+    "silhouette": { "kind": "image", "url": "/media/silhouette.png", "mime_type": "image/png", "width": 1200, "height": 600, "ai_generated": true },
+    "trex-glb": { "kind": "model_3d", "url": "/media/tyrannosaurus.glb", "mime_type": "model/gltf-binary", "ai_generated": true },
+    "trex-poster": { "kind": "image", "url": "/media/tyrannosaurus-thumb.png", "mime_type": "image/png", "width": 480, "height": 320, "alt": "3D model of T. rex" }
+  },
+  "sources": {
+    "src-brusatte-2010": { "type": "journal_article", "title": "Tyrannosaur paleobiology: new research on ancient exemplar organisms", "authors": ["Brusatte, S. L.", "Norell, M. A.", "Carr, T. D."], "year": 2010, "container": "Science", "volume": "329", "pages": "1481-1485", "doi": "10.1126/science.1193304", "reliability": "peer_reviewed" },
+    "src-paul-2016": { "type": "book", "title": "The Princeton Field Guide to Dinosaurs", "authors": ["Paul, G. S."], "year": 2016, "publisher": "Princeton University Press", "reliability": "secondary" }
+  }
+}

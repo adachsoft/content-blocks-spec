@@ -1,0 +1,14 @@
+{
+  "duplicate-block-id.json": "duplicate_block_id",
+  "unknown-asset.json": "unknown_asset",
+  "asset-kind-mismatch.json": "asset_kind_mismatch",
+  "missing-alt.json": "missing_alt",
+  "heading-level-skip.json": "heading_level_skip",
+  "unknown-source.json": "unknown_source",
+  "table-row-length.json": "table_row_length",
+  "unsafe-url.json": "schema",
+  "paragraph-without-text.json": "schema",
+  "raw-html-embed.json": "schema",
+  "bad-type-name.json": "schema",
+  "duplicate-anchor.json": "duplicate_anchor"
+}

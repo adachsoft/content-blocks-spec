@@ -1,50 +1,94 @@
 openapi: 3.1.0
 info:
-  title: "content-blocks-spec core"
-  version: 0.1.0
+  title: Content Blocks
+  version: 1.0.0-draft
+  description: |
+    Content Blocks is a JSON format for rich article bodies (see docs/spec.md).
+    The document itself travels inside the embedding system's own API. This file defines the shared
+    schema component, the `Content-Blocks-Accept` header and an optional block type registry endpoint
+    that producers MAY expose.
   license:
     name: MIT
     identifier: MIT
 servers:
-  - url: http://localhost:8080
-    description: Local development server
+  - url: https://api.example.com
+    description: Any producer that exposes the registry
 paths:
-  /v1/info:
+  /v1/content-blocks/types:
     get:
-      operationId: getInfo
-      summary: Get API information
+      operationId: listBlockTypes
+      summary: List block types this producer can emit
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/ContentBlocksAccept'
       responses:
         '200':
-          description: API information
+          description: Supported block and inline node types
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Info'
-        '401':
-          description: Missing or invalid bearer token
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/Problem'
+                $ref: '#/components/schemas/TypeRegistry'
         default:
           description: Unexpected error
           content:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Problem'
-security:
-  - bearerAuth: []
 components:
+  parameters:
+    ContentBlocksAccept:
+      name: Content-Blocks-Accept
+      in: header
+      required: false
+      description: Comma-separated `type@version` list of block types the consumer renders (spec section 10).
+      schema:
+        type: string
+        example: paragraph@1, heading@1, image@1, chart@1, saurix:size_comparison@1
   schemas:
-    Info:
+    ContentBlocksDocument:
+      $ref: '../schemas/document.schema.json'
+    TypeRegistry:
       type: object
-      required:
-        - platform
-        - apiVersion
+      required: [spec, blocks, inline]
       properties:
-        platform:
+        spec:
           type: string
-        apiVersion:
+          example: content-blocks/1.0
+        blocks:
+          type: array
+          items:
+            $ref: '#/components/schemas/TypeEntry'
+        inline:
+          type: array
+          items:
+            $ref: '#/components/schemas/TypeEntry'
+    TypeEntry:
+      type: object
+      required: [type, versions]
+      properties:
+        type:
+          type: string
+          example: saurix:size_comparison
+        versions:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        schema_url:
+          type: string
+          format: uri
+          description: JSON Schema of the type's `data` (extension types).
+    ValidationProblem:
+      type: object
+      required: [code, path, message]
+      properties:
+        code:
+          type: string
+          example: unknown_asset
+        path:
+          type: string
+          description: JSON Pointer (RFC 6901) into the document.
+        message:
           type: string
     Problem:
       type: object
@@ -64,7 +108,7 @@ components:
         instance:
           type: string
           format: uri-reference
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationProblem'

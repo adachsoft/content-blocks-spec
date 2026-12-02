@@ -1,0 +1,10 @@
+{
+  "spec": "content-blocks/1.0",
+  "blocks": [
+    {
+      "id": "x",
+      "type": "Saurix Timeline",
+      "data": {}
+    }
+  ]
+}

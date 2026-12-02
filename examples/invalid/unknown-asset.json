@@ -1,0 +1,13 @@
+{
+  "spec": "content-blocks/1.0",
+  "blocks": [
+    {
+      "id": "i",
+      "type": "image",
+      "data": {
+        "asset": "nope",
+        "alt": "x"
+      }
+    }
+  ]
+}

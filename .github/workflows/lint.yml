@@ -1,4 +1,4 @@
-name: Lint OpenAPI
+name: Lint and conformance
 
 on:
   push:
@@ -13,3 +13,12 @@ jobs:
         with:
           node-version: 22
       - run: npx --yes @redocly/cli@latest lint
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'jsonschema>=4.18'
+      - run: python3 tools/validate.py --conformance

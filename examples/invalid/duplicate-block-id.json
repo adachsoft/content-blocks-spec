@@ -1,0 +1,29 @@
+{
+  "spec": "content-blocks/1.0",
+  "blocks": [
+    {
+      "id": "a",
+      "type": "paragraph",
+      "data": {
+        "text": [
+          {
+            "type": "text",
+            "text": "x"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a",
+      "type": "paragraph",
+      "data": {
+        "text": [
+          {
+            "type": "text",
+            "text": "x"
+          }
+        ]
+      }
+    }
+  ]
+}

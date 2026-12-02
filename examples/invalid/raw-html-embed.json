@@ -1,0 +1,13 @@
+{
+  "spec": "content-blocks/1.0",
+  "blocks": [
+    {
+      "id": "e",
+      "type": "embed",
+      "data": {
+        "provider": "iframe",
+        "url": "https://x.example"
+      }
+    }
+  ]
+}
