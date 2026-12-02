@@ -1,4 +1,4 @@
-# __PROJECT_NAME__
+# content-blocks-spec
 
 ## Purpose
 
