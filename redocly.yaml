@@ -1,0 +1,4 @@
+apis:
+  core:
+    root: spec/core.yaml
+extends: [recommended]
